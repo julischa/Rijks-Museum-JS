@@ -1,77 +1,99 @@
 body {
-	background-color: #000;
-    color: white;
-}
-
-#bg-danger:hover {
-  text-decoration: 3px tomato;
-  text-underline-offset: 4px;
-}
-
-a {
+	background-color: #282c34;
 	color: white;
-	text-decoration: none;
+	font-family: "Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
 }
 
-a:visited {
-	text-decoration: none;
-}
-
-a:hover {
-    color: white;
-	text-decoration: 3px underline white;
-	text-underline-offset: 4px;
-}
-
-a:active {
-	text-decoration: none;
-}
+@font-face {
+    font-family: "Neue Metana";
+    src: url(NeueMetana-Regular.otf);
+  }
 
 .navbar>.container {
-	font-family: "Poppins";
-	src: url("poppins-regular.ttf") format("truetype");
+	font-family: "Neue Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
+	padding-top: 20px;
+	font-size: 10px;
 }
 
 h1 {
-	font-family: "Nightfall";
-	src: url("nightfall-regular.ttf") format("truetype");
+	font-family: "Neue Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
 	font-size: 130px;
+	font-weight: lighter;
 	color: white;
-	letter-spacing: -6px;
 }
+
+#intro {
+  font-family: "Neue Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
+	font-size: 130px;
+	font-weight: lighter;
+	color: white;
+  animation: slideUp 1.5s ease-in-out;
+  animation-fill-mode: both;
+}
+
+
+@keyframes slideUp {
+from {
+transform: translateY(100px);
+opacity: 0;
+}
+to {
+transform: translateY(0);
+opacity: 1;
+}
+}
+
 h2 {
-	font-family: "Nightfall";
-	src: url("nightfall-regular.ttf") format("truetype");
-	font-size: 60px;
-	color: black;
+	font-family: "Neue Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
+	font-size: 100px;
+	color: white;
 }
 
 h3 {
  	display: flex;
   	justify-content: space-between;
-	font-family: "Poppins Light";
-	src: url("poppins-light.ttf") format("extralight");
+	font-family: "Neue Metana";
 	font-size: 25px;
+	font-weight: 100;
 	line-height: normal;
 	padding-top: 0px;
 }
 
-img {
-  margin-right: 10px;
-  width: 60px;
-  padding-top: 8px;
+h4 {
+	font-family: "Neue Metana";
+	src: url("neuemetana-regular.otf") format("truetype");
+	font-size: 30px;
+	color: white;
 }
 
-#button-addon2 {
-	font-family: "Poppins Light";
+#button2 {
+	font-family: "Neue Metana";
 	font-size: 17px;
-	background-color: black;
+	background-color: #df683e;
 	border-radius: 0cm;
-	border-color: white;
+	border-color: #df683e;
 }
 
-#footer {
-	font-family: "Poppins Light";
+#button2:hover {
+  background-color: #555f41;
+  border-color: #555f41;
+}
+
+footer {
+	font-family: "Neue Metana";
+	font-size: 21px;
+	display: flex;
+	align-items: center;
+  background-color: #ccc;
+}
+
+#exhi {
+  font-family: "Neue Metana";
 	font-size: 21px;
 	display: flex;
 	align-items: center;
@@ -86,34 +108,254 @@ img {
 input {
 	border: 1px solid black;
 	width: 200px;
-	height: 44px;
-	font-family: "Poppins Light";
+	height: 40px;
+	font-family: "Neue Metana";
+	border-color: #ccc;
 	font-size: 18px;
 	padding-left: 15px;
 }
 
-.link {
-	font-family: "Poppins Light";
-	color: black;
-	text-decoration: none;
-}
-
-#girl {
-	width: 300px;
-}
-
-#beschreibung {
-	font-family: "Poppins Light";
-	font-size: 8px;
-}
-
 ::-moz-selection {
-	background: tomato;
+	background: #555f41;
 }
 
 ::selection {
-	color: black;
-	background: tomato;
+	color: #555f41;
+	background: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.3px solid white;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  font-family: "Neue Metana";
+}
+
+a:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  color: black!important;
+  background-color: #b0a6cb;
+  z-index: -10;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+a:hover:before {
+  transform: scaleX(1);
+  z-index: -10;
+}
+
+a:color::before {
+	color: black; 
+	transform: scaleX(1);
+}
+
+a:hover {
+  color: black;
+  z-index: 1!important;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 25px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 60px;
+  -webkit-transition: .4s;
+  transition: .4s;
+  
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 60px;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #df683e;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #df683e;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+
+
+/*Side menu */
+
+
+.navbar-toggler {
+   background-color: white;
+   border-radius: 0px;
+   cursor: pointer;
+   margin-top: -15px;
+   padding: 10px;
+}
+
+.hamburger-bar {
+  height: 1px;
+  width: 20px;
+  border-color: #ccc;
+  border-radius: 0px;
+  background-color: black;
+  margin: 3px 0;
+  transition: transform 0.3s;
+}
+
+.side-menu {
+position: fixed;
+margin-top: 0px;
+right: 0;
+height: 100%;
+width: 0;
+z-index: 999;
+overflow-x: hidden;
+transition: 0.8s;
+background: white;
+opacity: 1;
+white-space: nowrap;
+}
+
+
+.side-menu label {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin-left: 15px;
+}
+
+.side-menu .menu-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+}
+
+.side-menu .menu-links a {
+  font-size: 45px;
+  list-style: none;
+  margin: 20px;
+  color: tomato;
+  text-decoration: none;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.active {
+  content: '';
+  display: block;
+  margin-top: 0px;
+  height: 100%;
+  position: absolute;
+  transition: all 0.8s ease-out;
+  width: 100%;
+}
+
+
+#a2 {
+  text-decoration: none;
+  position: relative;
+  font-family: "Neue Metana";
+  color: black;
+  font-size: 40px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+#a2:before {
+  display: none;
+}
+
+
+/* Default style */
+.logo::before {
+  content: "Rijks Museum";
+}
+
+/* Media query for smaller screens */
+@media (max-width: 576px) {
+  .logo::before {
+    content: "RM";
+    display: inline-block;
+  }
+
+  h1 {
+    font-size: 60px;
+  }
+
+  #intro {
+    font-size: 60px;
+  }
+
+  h2 {
+    font-size: 50px;
+  }
+
+  h3 {
+    font-size: 16px;
+    width: 340px;
+  }
+
+  .navbar>.container {
+    font-size: 8px;
+  }
+
+  .side-menu .menu-links a {
+    font-size: 25px;
+    margin: 15px;
+  }
+
 }
 
 .row {
